@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanguard Capital — Banca Privada</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Vista de Autenticación -->
+  <section id="login-view" class="view auth-container">
+    <div class="card login-card">
+      <div class="brand">
+        <h2>VANGUARD CAPITAL</h2>
+        <p>Gestión Patrimonial & Banca Privada</p>
+      </div>
+      <form id="login-form">
+        <div id="login-error" class="error-msg hidden"></div>
+        <div class="form-group">
+          <label for="username">Usuario</label>
+          <input type="text" id="username" placeholder="Ingrese usuario" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Iniciar Sesión</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Vista de Dashboard -->
+  <section id="dashboard-view" class="view hidden">
+    <nav class="navbar">
+      <div class="nav-brand">VANGUARD CAPITAL</div>
+      <div class="user-menu">
+        <span id="user-name">Administrador</span>
+        <button id="logout-btn" class="btn btn-secondary">Cerrar sesión</button>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h1>Dashboard Patrimonial</h1>
+        <p class="page-description">Administre clientes, revise métricas y navegue por cada sección.</p>
+      </header>
+
+      <div class="section-menu">
+        <button id="btn-overview" class="btn btn-primary section-btn active">Resumen</button>
+        <button id="btn-clients" class="btn btn-secondary section-btn">Clientes</button>
+        <button id="btn-reports" class="btn btn-secondary section-btn">Reportes</button>
+        <button id="btn-settings" class="btn btn-secondary section-btn">Ajustes</button>
+      </div>
+
+      <div id="overview-section" class="section-panel">
+        <div class="metrics-grid">
+          <div class="card metric-card">
+            <h3>Clientes Registrados</h3>
+            <p id="total-clients-count" class="metric-number">0</p>
+          </div>
+          <div class="card metric-card">
+            <h3>Capital Total Gestionado</h3>
+            <p id="total-capital-sum" class="metric-number">$0.00</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="clients-section" class="section-panel hidden">
+        <div class="card crud-container">
+          <div class="crud-header">
+            <h2>Gestión de Clientes</h2>
+            <button id="open-modal-btn" class="btn btn-primary">+ Nuevo Cliente</button>
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Cliente</th>
+                  <th>Identificación</th>
+                  <th>Correo</th>
+                  <th>Teléfono</th>
+                  <th>Tipo de Cuenta</th>
+                  <th>Saldo ($)</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="clients-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="reports-section" class="section-panel hidden">
+        <div class="card reports-card">
+          <h2>Reportes de Cartera</h2>
+          <div class="reports-grid">
+            <div class="card report-card">
+              <h3>Total de clientes</h3>
+              <p id="report-total-clients" class="metric-number">0</p>
+            </div>
+            <div class="card report-card">
+              <h3>Capital gestionado</h3>
+              <p id="report-total-capital" class="metric-number">$0.00</p>
+            </div>
+            <div class="card report-card">
+              <h3>Saldo promedio</h3>
+              <p id="report-average-saldo" class="metric-number">$0.00</p>
+            </div>
+            <div class="card report-card">
+              <h3>Cuentas por tipo</h3>
+              <ul id="report-account-breakdown" class="report-list"></ul>
+            </div>
+          </div>
+
+          <div class="card report-details">
+            <h3>Top 3 clientes por saldo</h3>
+            <ul id="report-top-clients" class="report-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="settings-section" class="section-panel hidden">
+        <div class="card settings-card">
+          <h2>Configuración</h2>
+          <p>Opciones rápidas de administración.</p>
+          <div class="settings-actions">
+            <button id="btn-clear-storage" class="btn btn-secondary">Limpiar datos de clientes</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <div id="client-modal" class="modal hidden">
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h3 id="modal-title">Nuevo Cliente</h3>
+        <button id="close-modal-btn" class="close-btn">&times;</button>
+      </div>
+      <form id="client-form">
+        <input type="hidden" id="client-id">
+        <div id="modal-error" class="error-msg hidden"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="apellido">Apellido</label>
+            <input type="text" id="apellido" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="identificacion">Identificación / Cédula</label>
+            <input type="text" id="identificacion" required>
+          </div>
+          <div class="form-group">
+            <label for="correo">Correo Electrónico</label>
+            <input type="email" id="correo" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="text" id="telefono" required>
+          </div>
+          <div class="form-group">
+            <label for="tipoCuenta">Tipo de Cuenta</label>
+            <select id="tipoCuenta" required>
+              <option value="Ahorros">Ahorros</option>
+              <option value="Corriente">Corriente</option>
+              <option value="Patrimonial">Patrimonial</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="saldo">Saldo Inicial ($)</label>
+          <input type="number" id="saldo" step="0.01" min="0" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal-btn" class="btn btn-secondary">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/clientes.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
